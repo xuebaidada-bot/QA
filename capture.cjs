@@ -18,8 +18,9 @@ return r.fulfill({json:key.endsWith('events')?events:({config:{demo:true},login:
 const wait=ms=>p.waitForTimeout(ms), shot=async name=>{await wait(850);await p.screenshot({path:'docs/preview/'+name+'.png'});await wait(1700)}
 const click=async l=>{await l.first().hover();await wait(350);await l.first().click()}
 const nav=t=>click(p.locator('a[title="'+t+'"]'))
-const btn=t=>click(p.getByRole('button',{name:t,exact:true}))
-await p.goto('http://localhost:4173/',{waitUntil:'networkidle'})
+const btn=t=>click(p.locator('td button').filter({hasText:t}))
+p.on('console',m=>{if(m.type()==='error')console.log(m.text())})
+await p.goto('http://127.0.0.1:4173/',{waitUntil:'networkidle'})
 await p.locator('a[title="待我审批"]').first().waitFor()
 await shot('dashboard')
 await nav('待我审批')

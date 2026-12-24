@@ -21,9 +21,11 @@ jobs:
           sudo apt-get install -y fonts-noto-cjk ffmpeg
           npm ci --prefix frontend --ignore-scripts
           npm install --no-save --ignore-scripts playwright@1.51.1
+          mkdir -p ~/.cache/ms-playwright/ffmpeg-1011
+          ln -s /usr/bin/ffmpeg ~/.cache/ms-playwright/ffmpeg-1011/ffmpeg-linux
           cd frontend
           npx vite build
-          npx vite preview --port 4173 &
+          npx vite preview --host 127.0.0.1 --port 4173 &
           cd ..
           mkdir -p docs/preview
           node capture.cjs
