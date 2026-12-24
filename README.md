@@ -1,5 +1,17 @@
 # 智企云 协同办公系统
 
+## 界面预览
+
+[查看审批演示（MP4，19 秒）](docs/preview/oa.mp4) · [直接打开视频](https://raw.githubusercontent.com/xuebaidada-bot/QA/main/docs/preview/oa.mp4)
+
+以一笔差旅费报销为例，管理员从工作台进入待办列表，核对金额和事由，填写意见并通过审批，最后在审批记录中查看处理时间和意见。截图和视频来自项目的 Vue 前端，接口使用模拟数据。
+
+![智企云工作台，包含快捷申请、待办统计和最新公告](docs/preview/dashboard.png)
+
+| 待我审批 | 填写审批意见 | 查看流程记录 |
+| :---: | :---: | :---: |
+| [![待审批单据列表](docs/preview/pending.png)](docs/preview/pending.png) | [![差旅费报销审批详情](docs/preview/review.png)](docs/preview/review.png) | [![已通过的单据及审批意见](docs/preview/history.png)](docs/preview/history.png) |
+
 ## 本机演示
 
 在项目根目录打开 PowerShell，运行 `.\start.ps1`，然后访问 [工作台](http://127.0.0.1:5173/)。当前机器已安装依赖，Maven 离线构建可用 `.\start.ps1 -Offline`。只运行数据服务和后端可用 `.\start.ps1 -ApiOnly`。
