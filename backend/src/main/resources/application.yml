@@ -1,0 +1,23 @@
+server:
+  address: ${OA_BIND:127.0.0.1}
+  port: ${OA_PORT:8086}
+spring:
+  datasource:
+    url: jdbc:mysql://${OA_DB_HOST:127.0.0.1}:${OA_DB_PORT:3306}/${OA_DB_NAME:yunxu}?connectionTimeZone=Asia/Shanghai&allowPublicKeyRetrieval=true&characterEncoding=UTF-8
+    username: ${OA_DB_USER:yunxu}
+    password: ${OA_DB_PASSWORD}
+  sql.init:
+    mode: always
+    encoding: UTF-8
+  data.redis:
+    host: ${OA_REDIS_HOST:127.0.0.1}
+    port: ${OA_REDIS_PORT:6379}
+    password: ${OA_REDIS_PASSWORD:}
+    timeout: 2s
+  autoconfigure.exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+oa:
+  secret: ${OA_JWT_SECRET}
+  demo: ${OA_DEMO:false}
+  initial-password: ${OA_ADMIN_PASSWORD:}
+mybatis-plus:
+  global-config.banner: false
