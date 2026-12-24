@@ -1,0 +1,41 @@
+name: OA preview
+on:
+  push:
+    branches: [docs/oa-capture-4d8b3f4]
+    paths: ['capture.cjs', '.github/workflows/preview.yml']
+permissions:
+  contents: write
+jobs:
+  capture:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-noto-cjk ffmpeg
+          npm ci --prefix frontend --ignore-scripts
+          npm install --no-save --ignore-scripts playwright@1.51.1
+          cd frontend
+          npx vite build
+          npx vite preview --port 4173 &
+          cd ..
+          mkdir -p docs/preview
+          node capture.cjs
+          ffmpeg -loglevel error -i video/*.webm -vf 'fps=25,format=yuv420p' -c:v libx264 -crf 19 -movflags +faststart docs/preview/oa.mp4
+          ffprobe -hide_banner docs/preview/oa.mp4
+      - name: Save media on preview branch
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh auth setup-git
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/preview/*.png docs/preview/oa.mp4
+          git commit -m 'docs: capture OA walkthrough and screenshots'
+          git push origin HEAD:refs/heads/docs/oa-capture-4d8b3f4
